@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View the Clarvio Living Gallery. Beautiful installations of our premium smart panels." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Gallery — Clarvio Living</title>
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- NAVBAR -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="/" class="nav-logo">
+          Clarvio<span class="logo-dot"></span><span class="logo-accent">Living</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/products.html" class="nav-link">Products</a></li>
+          <li><a href="/solutions.html" class="nav-link">Solutions</a></li>
+          <li><a href="/partner.html" class="nav-link">Partner</a></li>
+          <li><a href="/gallery.html" class="nav-link active">Gallery</a></li>
+          <li><a href="/about.html" class="nav-link">About</a></li>
+          <li><a href="/contact.html" class="nav-link">Contact</a></li>
+          <li class="nav-cta"><a href="/contact.html" class="btn btn-primary">Book a Demo</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- HEADER -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" style="padding-top: calc(var(--nav-height) + var(--space-4xl)); padding-bottom: var(--space-2xl); background: var(--bg-primary);">
+      <div class="container text-center reveal">
+        <h1 style="margin-bottom: var(--space-md); color: var(--text-primary);">Visual Inspiration</h1>
+        <p class="section-subtitle" style="max-width: 600px; margin: 0 auto; color: var(--text-secondary);">See how Clarvio Living panels seamlessly adapt to diverse architectural styles and interior decor themes.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- GALLERY GRID -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" style="padding-top: 0; background: var(--bg-primary);">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: var(--space-lg);">
+          
+          <div class="reveal" style="border-radius: var(--radius-lg); overflow: hidden; height: 400px; box-shadow: var(--shadow-sm);">
+            <img src="/images/assets/living-room.jpg" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out);" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+          </div>
+          
+          <div class="reveal reveal-delay-1" style="border-radius: var(--radius-lg); overflow: hidden; height: 400px; box-shadow: var(--shadow-sm);">
+            <img src="/images/assets/hotel-room.jpg" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out);" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+          </div>
+          
+          <div class="reveal reveal-delay-2" style="border-radius: var(--radius-lg); overflow: hidden; height: 400px; box-shadow: var(--shadow-sm);">
+            <img src="/images/assets/kitchen.jpg" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out);" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+          </div>
+          
+          <div class="reveal" style="border-radius: var(--radius-lg); overflow: hidden; height: 400px; box-shadow: var(--shadow-sm);">
+            <img src="/images/assets/wall.jpg" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out);" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- FOOTER -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="nav-logo">
+              Clarvio<span class="logo-dot"></span><span class="logo-accent">Living</span>
+            </a>
+            <p>Redefining luxury living with premium smart touch panels. Engineered for perfection, designed for those who demand the extraordinary.</p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <a href="/" class="footer-link">Home</a>
+            <a href="/products.html" class="footer-link">Products</a>
+            <a href="/solutions.html" class="footer-link">Solutions</a>
+            <a href="/partner.html" class="footer-link">Partner With Us</a>
+            <a href="/gallery.html" class="footer-link">Gallery</a>
+          </div>
+          <div>
+            <h4 class="footer-heading">Products</h4>
+            <a href="/products.html" class="footer-link">Touch Panels</a>
+            <a href="/products.html" class="footer-link">Fan Regulators</a>
+            <a href="/products.html" class="footer-link">Smart Sockets</a>
+            <a href="/products.html" class="footer-link">AC Controllers</a>
+            <a href="/products.html" class="footer-link">Safety Hub</a>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact</h4>
+            <a href="mailto:hello@clarvio.com" class="footer-link">hello@clarvio.com</a>
+            <a href="tel:+919876543210" class="footer-link">+91 98765 43210</a>
+            <a href="/about.html" class="footer-link">About Us</a>
+            <a href="/contact.html" class="footer-link">Book a Demo</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">© 2026 Clarvio Living. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

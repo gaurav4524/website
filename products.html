@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Clarvio Living Products — Premium touch panels and smart automation hardware." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Products — Clarvio Living</title>
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- NAVBAR -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="/" class="nav-logo">
+          Clarvio<span class="logo-dot"></span><span class="logo-accent">Living</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/products.html" class="nav-link active">Products</a></li>
+          <li><a href="/solutions.html" class="nav-link">Solutions</a></li>
+          <li><a href="/partner.html" class="nav-link">Partner</a></li>
+          <li><a href="/gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="/about.html" class="nav-link">About</a></li>
+          <li><a href="/contact.html" class="nav-link">Contact</a></li>
+          <li class="nav-cta"><a href="/contact.html" class="btn btn-primary">Book a Demo</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- PRODUCTS HERO -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="hero" style="min-height: 50vh; padding-top: 150px; position: relative; overflow: hidden; display: flex; align-items: center;">
+      <div class="hero-bg" style="position: absolute; inset: 0; z-index: 0;">
+        <img src="/images/assets/kitchen.jpg" style="width: 100%; height: 100%; object-fit: cover;" />
+        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(242, 241, 237, 0.95) 0%, rgba(250, 250, 247, 0.85) 100%);"></div>
+      </div>
+      <div class="container text-center reveal" style="position: relative; z-index: 2;">
+        <span class="section-label" style="background: white;">The Ecosystem</span>
+        <h1 style="margin-bottom: var(--space-md); color: var(--text-primary); font-size: 3.5rem;">Hardware <span class="text-gold">Intelligence</span></h1>
+        <p class="section-subtitle" style="max-width: 650px; margin: 0 auto; color: var(--text-secondary);">Precision-engineered glass panels structurally categorized to allow homeowners and luxury builders to scale smartly.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- THE VALUE LADDER -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <style>
+      .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+        margin-top: 2rem;
+      }
+      .tier-card {
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,0.03);
+        border-radius: 28px;
+        padding: 3.5rem 3rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+      }
+      .tier-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+        border-color: rgba(168, 139, 74, 0.15);
+      }
+      .tier-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, var(--accent-gold), transparent);
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+      .tier-card:hover::before {
+        opacity: 1;
+      }
+      .tier-glow {
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: var(--accent-gold);
+        filter: blur(80px);
+        z-index: 0;
+        opacity: 0.04;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .tier-card:hover .tier-glow {
+        opacity: 0.12;
+        transform: scale(1.1);
+      }
+      .tier-content {
+        position: relative;
+        z-index: 2;
+      }
+      .tier-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+      }
+      .tier-badge {
+        font-family: var(--font-body);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        padding: 8px 16px;
+        border-radius: 99px;
+        background: var(--bg-tertiary);
+        color: var(--text-secondary);
+      }
+      .tier-title {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        line-height: 1.1;
+      }
+      .tier-desc {
+        color: var(--text-secondary);
+        font-size: 1.05rem;
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
+        max-width: 90%;
+      }
+      .tier-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        padding-top: 2rem;
+      }
+      .tier-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 1.25rem;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+      .tier-list li svg {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        color: var(--accent-gold);
+      }
+      @media (max-width: 900px) {
+        .tier-grid { grid-template-columns: 1fr; }
+        .tier-card { padding: 2.5rem 2rem; }
+      }
+    </style>
+    <section class="section" id="value-ladder" style="background: var(--bg-primary);">
+      <div class="container container-wide">
+        <div class="text-center reveal" style="margin-bottom: var(--space-4xl);">
+          <span class="section-label">Architecture</span>
+          <h2 class="section-title">The Four Tiers of Clarvio</h2>
+          <p class="section-subtitle">Scale your deployment seamlessly from offline luxury to full environmental intelligence.</p>
+        </div>
+        
+        <div class="tier-grid">
+          <!-- CORE -->
+          <div class="tier-card reveal reveal-delay-1">
+            <div class="tier-glow"></div>
+            <div class="tier-content">
+              <div class="tier-header">
+                <h3 class="tier-title">Clarvio Core</h3>
+                <div class="tier-badge">Tier 1</div>
+              </div>
+              <p class="tier-desc">Essential touch control crafted from premium tempered glass mapping beautifully onto walls without the need for an active internet connection.</p>
+              <ul class="tier-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Responsive offline operation</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Onboard memory permanently saves your lighting states</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Beautiful bespoke faceplate finishes</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- SMART -->
+          <div class="tier-card reveal reveal-delay-2">
+            <div class="tier-glow"></div>
+            <div class="tier-content">
+              <div class="tier-header">
+                <h3 class="tier-title">Clarvio Smart</h3>
+                <div class="tier-badge">Tier 2</div>
+              </div>
+              <p class="tier-desc">Connected control bringing the premium hardware online. Full integration with your localized network via lightning-fast encrypted smart architecture.</p>
+              <ul class="tier-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> HomeLux App integration via WiFi & Zigbee mesh</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Voice-assistant synchronization</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Real-time automated triggering mechanisms</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ADVANCED -->
+          <div class="tier-card reveal reveal-delay-3">
+            <div class="tier-glow"></div>
+            <div class="tier-content">
+              <div class="tier-header">
+                <h3 class="tier-title">Clarvio Advanced</h3>
+                <div class="tier-badge">Tier 3</div>
+              </div>
+              <p class="tier-desc">A massive leap featuring "Energy Wisdom". We integrated precision-grade power monitoring circuitry directly into every module.</p>
+              <ul class="tier-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Live voltage, current, and wattage readings delivered with surgical precision</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Cloud-synced power consumption graphing</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Smart scheduling to eradicate ghost load waste</li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- PRIME -->
+          <div class="tier-card reveal reveal-delay-4">
+            <div class="tier-glow"></div>
+            <div class="tier-content">
+              <div class="tier-header">
+                <h3 class="tier-title">Clarvio Prime</h3>
+                <div class="tier-badge" style="background: var(--accent-gold); color: white;">Tier 4</div>
+              </div>
+              <p class="tier-desc">The complete luxury suite. Hardware equipped with Guardian Pulse, combining multi-room climate adaptation, air-quality awareness, and cloud monitoring.</p>
+              <ul class="tier-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> 24/7 Gas leakage & smoke detection</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Automated macro protocols in crisis events (Master Off/Ventilation)</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> High-Load 16A/25A capabilities for structural AC assets</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- MODULE CONFIGURATIONS -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="section" id="hardware" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="grid-2" style="align-items: center; gap: var(--space-4xl);">
+          <div class="ph-image-wrapper reveal" style="height: 500px; border-radius: var(--radius-xl); overflow: hidden; position: relative;">
+            <img src="/images/assets/wall.jpg" alt="Signature Clarvio Touch Panel on bright wall" style="object-fit: cover; width: 100%; height: 100%;" />
+            <div class="ph-image-glow" style="background: radial-gradient(circle, rgba(168,139,74,0.4) 0%, transparent 70%);"></div>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <span class="section-label">Module Configurations</span>
+            <h2 class="section-title">Endless Retrofit Possibilities</h2>
+            <p style="color: var(--text-secondary); margin-bottom: var(--space-xl); font-size: var(--text-lg);">Every Clarvio tier is built securely inside module layouts ranging from 2-Module micro panels all the way up to impressive 12-Module arrays.</p>
+            <ul class="ps-list" style="margin-bottom: var(--space-xl);">
+              <li><strong>Direct Retrofit:</strong> Mount straight into legacy ROMA wall boxes without pulling new neutral wires.</li>
+              <li><strong>Custom Finishes:</strong> Upgrade to Midnight Glass, Olive, Italian Marble, or Brushed Gold veneers.</li>
+              <li><strong>Zero Click-Fatigue:</strong> Incorporates capacitive sensitivity and robust Omron relays built for over 1 Million cycles.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- FOOTER -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="nav-logo">
+              Clarvio<span class="logo-dot"></span><span class="logo-accent">Living</span>
+            </a>
+            <p>Redefining luxury living with premium smart touch panels. Engineered for perfection, designed for those who demand the extraordinary.</p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <a href="/" class="footer-link">Home</a>
+            <a href="/products.html" class="footer-link">Products</a>
+            <a href="/solutions.html" class="footer-link">Solutions</a>
+            <a href="/partner.html" class="footer-link">Partner With Us</a>
+            <a href="/gallery.html" class="footer-link">Gallery</a>
+          </div>
+          <div>
+            <h4 class="footer-heading">Products</h4>
+            <a href="/products.html" class="footer-link">Clarvio Core</a>
+            <a href="/products.html" class="footer-link">Clarvio Smart</a>
+            <a href="/products.html" class="footer-link">Clarvio Advanced</a>
+            <a href="/products.html" class="footer-link">Clarvio Prime</a>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact</h4>
+            <a href="mailto:hello@clarvio.com" class="footer-link">hello@clarvio.com</a>
+            <a href="tel:+919876543210" class="footer-link">+91 98765 43210</a>
+            <a href="/about.html" class="footer-link">About Us</a>
+            <a href="/contact.html" class="footer-link">Book a Demo</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">© 2026 Clarvio Living. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
