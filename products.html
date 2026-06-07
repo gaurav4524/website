@@ -41,7 +41,7 @@
     <!-- ═══════════════════════════════════════════════ -->
     <section class="hero" style="min-height: 50vh; padding-top: 150px; position: relative; overflow: hidden; display: flex; align-items: center;">
       <div class="hero-bg" style="position: absolute; inset: 0; z-index: 0;">
-        <img src="/images/assets/kitchen.jpg" style="width: 100%; height: 100%; object-fit: cover;" />
+        <img src="/images/assets/kitchen.jpg" alt="Kitchen with Clarvio installation" style="width: 100%; height: 100%; object-fit: cover;" />
         <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(242, 241, 237, 0.95) 0%, rgba(250, 250, 247, 0.85) 100%);"></div>
       </div>
       <div class="container text-center reveal" style="position: relative; z-index: 2;">
@@ -58,18 +58,25 @@
       .tier-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 3rem;
+        gap: 2rem;
         margin-top: 2rem;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
       }
       .tier-card {
         background: #ffffff;
-        border: 1px solid rgba(0,0,0,0.03);
-        border-radius: 28px;
-        padding: 3.5rem 3rem;
+        border: 1px solid rgba(0,0,0,0.04);
+        border-radius: 20px;
+        padding: 0;
         position: relative;
         overflow: hidden;
-        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        min-height: auto;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
       }
       .tier-card:hover {
         transform: translateY(-8px);
@@ -82,7 +89,7 @@
         top: 0; left: 0; right: 0; height: 3px;
         background: linear-gradient(90deg, var(--accent-gold), transparent);
         opacity: 0;
-        transition: opacity 0.6s ease;
+        transition: opacity 0.45s ease;
       }
       .tier-card:hover::before {
         opacity: 1;
@@ -107,12 +114,16 @@
       .tier-content {
         position: relative;
         z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
       }
       .tier-header {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        margin-bottom: 2rem;
+        gap: 1rem;
+        margin-bottom: 1rem;
       }
       .tier-badge {
         font-family: var(--font-body);
@@ -125,9 +136,13 @@
         background: var(--bg-tertiary);
         color: var(--text-secondary);
       }
+      .tier-badge--ivory { background: #f5efe3; color: #8a7248; }
+      .tier-badge--silver { background: #ddd9d2; color: #5f5a52; }
+      .tier-badge--graphite { background: #2f3338; color: #f2f0ea; }
+      .tier-badge--gold { background: var(--accent-gold); color: white; }
       .tier-title {
         font-family: var(--font-heading);
-        font-size: 2.5rem;
+        font-size: 2rem;
         color: var(--text-primary);
         margin-bottom: 0.5rem;
         line-height: 1.1;
@@ -136,15 +151,15 @@
         color: var(--text-secondary);
         font-size: 1.05rem;
         line-height: 1.8;
-        margin-bottom: 2.5rem;
-        max-width: 90%;
+        margin-bottom: 1.1rem;
+        max-width: 92%;
       }
       .tier-list {
         list-style: none;
         padding: 0;
         margin: 0;
         border-top: 1px solid rgba(0,0,0,0.05);
-        padding-top: 2rem;
+        padding-top: 1.25rem;
       }
       .tier-list li {
         display: flex;
@@ -165,8 +180,91 @@
       }
       @media (max-width: 900px) {
         .tier-grid { grid-template-columns: 1fr; }
-        .tier-card { padding: 2.5rem 2rem; }
+        .tier-card { min-height: auto; }
       }
+
+      /* product image hero at top of each tier card */
+      .tier-image {
+        flex: 0 0 48%;
+        height: auto;
+        margin: 0;
+        background: linear-gradient(180deg, rgba(245, 242, 236, 0.85) 0%, rgba(255, 255, 255, 0.95) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        min-height: 280px;
+      }
+      .tier-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 0;
+        display: block;
+        box-shadow: none;
+        padding: 0.5rem 1rem;
+      }
+      .tier-body { padding: 2rem; flex: 1 1 52%; }
+      @media (max-width: 900px) {
+        .tier-card { flex-direction: column; }
+        .tier-body { padding: 1.5rem 1.5rem 2rem; }
+        .tier-image { min-height: 220px; flex-basis: auto; }
+      }
+
+      /* Per-tier card backgrounds and contrast */
+      .tier-card--core { background: #f9f4ea; }
+      .tier-card--core .tier-image { background: #f9f4ea; }
+
+      .tier-card--smart { background: #f7f7f7; }
+      .tier-card--smart .tier-image { background: #efefef; }
+
+      .tier-card--advanced { background: #232528; color: #fff; }
+      .tier-card--advanced .tier-body, .tier-card--advanced .tier-header, .tier-card--advanced .tier-title, .tier-card--advanced .tier-desc, .tier-card--advanced .tier-list li { color: #fff; }
+      .tier-card--advanced .tier-list { border-top-color: rgba(255,255,255,0.06); }
+
+      .tier-card--prime { background: #fbf8f3; }
+      .tier-card--prime .tier-image { background: #fbf8f3; }
+
+      .tier-card:first-child .tier-image {
+        background: linear-gradient(180deg, rgba(233, 227, 217, 0.95) 0%, rgba(250, 247, 241, 0.98) 100%);
+      }
+      .tier-card:first-child {
+        box-shadow: 0 14px 50px rgba(143, 125, 96, 0.08);
+      }
+
+      /* Before / After retrofit visual */
+      .before-after { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 1.5rem; align-items: center; }
+      .before-after .before-image,
+      .before-after .after-image { position: relative; overflow: hidden; border-radius: 16px; height: 420px; }
+      .before-after img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .before-after .label { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.6); color: #fff; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
+      .before-after .arrow { display:flex; align-items:center; justify-content:center; font-size: 1.25rem; color: var(--text-secondary); }
+      @media (max-width: 900px) {
+        .before-after { grid-template-columns: 1fr; }
+        .before-after .before-image,
+        .before-after .after-image { height: 300px; }
+      }
+
+      /* Installation journey */
+      .journey-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: var(--space-lg); }
+      .journey-step { background: #fff; border-radius: 16px; padding: 1.25rem; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.04); }
+      .journey-step .icon { width: 64px; height: 64px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-tertiary); font-weight: 700; font-size: 1.25rem; margin-bottom: 0.75rem; }
+      .gallery-section { padding: 120px 0; }
+      .showroom {
+        width: 100%;
+        max-width: 1200px;
+        height: 420px;
+        border-radius: 24px;
+        overflow: hidden;
+        margin: 0 auto;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+      }
+      .showroom img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      @media (max-width: 900px) {
+        .showroom { height: 300px; border-radius: 18px; }
+      }
+      @media (max-width: 900px) { .journey-grid { grid-template-columns: repeat(2, 1fr); } }
     </style>
     <section class="section" id="value-ladder" style="background: var(--bg-primary);">
       <div class="container container-wide">
@@ -178,70 +276,90 @@
         
         <div class="tier-grid">
           <!-- CORE -->
-          <div class="tier-card reveal reveal-delay-1">
+          <div class="tier-card tier-card--core reveal reveal-delay-1">
             <div class="tier-glow"></div>
             <div class="tier-content">
-              <div class="tier-header">
-                <h3 class="tier-title">Clarvio Core</h3>
-                <div class="tier-badge">Tier 1</div>
+              <div class="tier-image">
+                <img src="/src/myimage/core.png" alt="Clarvio Core" />
               </div>
-              <p class="tier-desc">Essential touch control crafted from premium tempered glass mapping beautifully onto walls without the need for an active internet connection.</p>
-              <ul class="tier-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Responsive offline operation</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Onboard memory permanently saves your lighting states</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Beautiful bespoke faceplate finishes</li>
-              </ul>
+              <div class="tier-body">
+                <div class="tier-header">
+                  <h3 class="tier-title">Clarvio Core</h3>
+                  <div class="tier-badge tier-badge--ivory">Tier 1</div>
+                </div>
+                <p class="tier-desc">Essential glass-touch control with reliable offline operation and premium faceplate finishes.</p>
+                <ul class="tier-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Responsive offline operation</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Onboard memory saves lighting states</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Bespoke tempered-glass finishes</li>
+                </ul>
+              </div>
             </div>
           </div>
           
           <!-- SMART -->
-          <div class="tier-card reveal reveal-delay-2">
+          <div class="tier-card tier-card--smart reveal reveal-delay-2">
             <div class="tier-glow"></div>
             <div class="tier-content">
-              <div class="tier-header">
-                <h3 class="tier-title">Clarvio Smart</h3>
-                <div class="tier-badge">Tier 2</div>
+              <div class="tier-image">
+                <img src="/src/myimage/smart.png" alt="Clarvio Smart" />
               </div>
-              <p class="tier-desc">Connected control bringing the premium hardware online. Full integration with your localized network via lightning-fast encrypted smart architecture.</p>
-              <ul class="tier-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> HomeLux App integration via WiFi & Zigbee mesh</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Voice-assistant synchronization</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Real-time automated triggering mechanisms</li>
-              </ul>
+              <div class="tier-body">
+                <div class="tier-header">
+                  <h3 class="tier-title">Clarvio Smart</h3>
+                  <div class="tier-badge tier-badge--silver">Tier 2</div>
+                </div>
+                <p class="tier-desc">Connected control for app-driven scenes, voice integration, and refined automation.</p>
+                <ul class="tier-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> HomeLux app integration</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Voice-assistant sync</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Real-time automation triggers</li>
+                </ul>
+              </div>
             </div>
           </div>
 
           <!-- ADVANCED -->
-          <div class="tier-card reveal reveal-delay-3">
+          <div class="tier-card tier-card--advanced reveal reveal-delay-3">
             <div class="tier-glow"></div>
             <div class="tier-content">
-              <div class="tier-header">
-                <h3 class="tier-title">Clarvio Advanced</h3>
-                <div class="tier-badge">Tier 3</div>
+              <div class="tier-image">
+                <img src="/src/myimage/advance.png" alt="Clarvio Advanced" />
               </div>
-              <p class="tier-desc">A massive leap featuring "Energy Wisdom". We integrated precision-grade power monitoring circuitry directly into every module.</p>
-              <ul class="tier-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Live voltage, current, and wattage readings delivered with surgical precision</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Cloud-synced power consumption graphing</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Smart scheduling to eradicate ghost load waste</li>
-              </ul>
+              <div class="tier-body">
+                <div class="tier-header">
+                  <h3 class="tier-title">Clarvio Advanced</h3>
+                  <div class="tier-badge tier-badge--graphite">Tier 3</div>
+                </div>
+                <p class="tier-desc">Precision control with live power awareness and elegant energy monitoring.</p>
+                <ul class="tier-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Live voltage and wattage readings</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Cloud-synced energy graphing</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Smart scheduling for efficiency</li>
+                </ul>
+              </div>
             </div>
           </div>
           
           <!-- PRIME -->
-          <div class="tier-card reveal reveal-delay-4">
+          <div class="tier-card tier-card--prime reveal reveal-delay-4">
             <div class="tier-glow"></div>
             <div class="tier-content">
-              <div class="tier-header">
-                <h3 class="tier-title">Clarvio Prime</h3>
-                <div class="tier-badge" style="background: var(--accent-gold); color: white;">Tier 4</div>
+              <div class="tier-image">
+                <img src="/src/myimage/prime.png" alt="Clarvio Prime" />
               </div>
-              <p class="tier-desc">The complete luxury suite. Hardware equipped with Guardian Pulse, combining multi-room climate adaptation, air-quality awareness, and cloud monitoring.</p>
-              <ul class="tier-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> 24/7 Gas leakage & smoke detection</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Automated macro protocols in crisis events (Master Off/Ventilation)</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> High-Load 16A/25A capabilities for structural AC assets</li>
-              </ul>
+              <div class="tier-body">
+                <div class="tier-header">
+                  <h3 class="tier-title">Clarvio Prime</h3>
+                  <div class="tier-badge tier-badge--gold">Tier 4</div>
+                </div>
+                <p class="tier-desc">The complete luxury suite with climate, safety, and cloud-grade monitoring in one panel.</p>
+                <ul class="tier-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> 24/7 gas and smoke detection</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Crisis macros for Master Off and ventilation</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> High-load 16A/25A support</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -255,8 +373,17 @@
       <div class="container">
         <div class="grid-2" style="align-items: center; gap: var(--space-4xl);">
           <div class="ph-image-wrapper reveal" style="height: 500px; border-radius: var(--radius-xl); overflow: hidden; position: relative;">
-            <img src="/images/assets/wall.jpg" alt="Signature Clarvio Touch Panel on bright wall" style="object-fit: cover; width: 100%; height: 100%;" />
-            <div class="ph-image-glow" style="background: radial-gradient(circle, rgba(168,139,74,0.4) 0%, transparent 70%);"></div>
+            <div class="before-after">
+              <div class="before-image">
+                <img src="/src/myimage/old2.png" alt="Before: legacy switches" />
+                <div class="label">Before — Legacy Switches</div>
+              </div>
+              <div class="arrow" aria-hidden="true">➜</div>
+              <div class="after-image">
+                <img src="/src/myimage/new2.png" alt="After: Clarvio Panel" />
+                <div class="label">After — Clarvio Panel</div>
+              </div>
+            </div>
           </div>
           <div class="reveal reveal-delay-1">
             <span class="section-label">Module Configurations</span>
@@ -267,6 +394,43 @@
               <li><strong>Custom Finishes:</strong> Upgrade to Midnight Glass, Olive, Italian Marble, or Brushed Gold veneers.</li>
               <li><strong>Zero Click-Fatigue:</strong> Incorporates capacitive sensitivity and robust Omron relays built for over 1 Million cycles.</li>
             </ul>
+          </div>
+        </div>
+        
+        <!-- Installation Journey (added) -->
+        <div class="container">
+          <div class="text-center" style="margin-top: var(--space-4xl);">
+            <h3 class="section-title">Installation Journey</h3>
+            <p class="section-subtitle">A simple, four-step process to choose, finish, and install your Clarvio system.</p>
+          </div>
+          <div class="journey-grid">
+            <div class="journey-step">
+              <div class="icon">1</div>
+              <h4>Choose Tier</h4>
+              <p class="muted">Select Core, Smart, Advanced, or Prime</p>
+            </div>
+            <div class="journey-step">
+              <div class="icon">2</div>
+              <h4>Select Finish</h4>
+              <p class="muted">Glass, marble, brass or bespoke veneers</p>
+            </div>
+            <div class="journey-step">
+              <div class="icon">3</div>
+              <h4>Install Module</h4>
+              <p class="muted">Retrofit into existing wall boxes, no rewiring needed</p>
+            </div>
+            <div class="journey-step">
+              <div class="icon">4</div>
+              <h4>Control with App</h4>
+              <p class="muted">Pair with HomeLux and enjoy smart automation</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showroom image above footer -->
+        <div class="gallery-section">
+          <div class="showroom reveal">
+            <img src="/src/myimage/lightimage2.png" alt="Clarvio showroom preview" />
           </div>
         </div>
       </div>

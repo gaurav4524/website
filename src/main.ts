@@ -15,6 +15,11 @@ function initNavbar(): void {
   const navToggle = document.getElementById('navToggle')
   const navLinks = document.getElementById('navLinks')
 
+  const closeMobileNav = (): void => {
+    navToggle?.classList.remove('active')
+    navLinks?.classList.remove('open')
+  }
+
   if (!navbar) return
 
   window.addEventListener('scroll', () => {
@@ -22,6 +27,10 @@ function initNavbar(): void {
       navbar.classList.add('scrolled')
     } else {
       navbar.classList.remove('scrolled')
+    }
+
+    if (navLinks?.classList.contains('open')) {
+      closeMobileNav()
     }
   })
 
@@ -34,8 +43,7 @@ function initNavbar(): void {
   // Close mobile nav on link click
   navLinks?.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
-      navToggle?.classList.remove('active')
-      navLinks?.classList.remove('open')
+      closeMobileNav()
     })
   })
 }

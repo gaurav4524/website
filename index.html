@@ -44,7 +44,10 @@
     <!-- ═══════════════════════════════════════════════ -->
     <section class="hero" id="hero">
       <div class="hero-bg">
-        <img src="/images/assets/living-room.jpg" alt="Bright minimal smart home interior" loading="eager" />
+        <img src="/images/assets/living-room.jpg"
+             srcset="/images/assets/living-room.jpg 1200w, /images/assets/living-room.jpg 768w, /images/assets/living-room.jpg 480w"
+             sizes="(max-width: 768px) 100vw, 1200px"
+             alt="Bright minimal smart home interior" loading="eager" />
       </div>
       <div class="container hero-content">
         <div class="hero-copy">
@@ -61,7 +64,10 @@
         </div>
 
         <div class="hero-product-shot reveal reveal-delay-2" aria-hidden="true">
-          <img src="/images/ui/panel.png" alt="Clarvio smart touch panel product" loading="eager" />
+          <img src="/src/myimage/hero_image.png"
+            srcset="/src/myimage/hero_image.png 800w, /src/myimage/hero_image.png 400w"
+            sizes="(max-width: 768px) 80vw, 420px"
+            alt="Clarvio smart touch panel product" loading="eager" />
         </div>
       </div>
       <div class="hero-scroll-indicator">
@@ -82,24 +88,38 @@
         </div>
         <div class="ps-grid" style="margin-top: var(--space-3xl);">
           <div class="ps-card problem reveal reveal-delay-1">
-            <div class="ps-icon">✕</div>
-            <h3>The Old Way</h3>
-            <ul class="ps-list">
-              <li>Outdated plastic switches that ruin your interiors</li>
-              <li>No smart automation — disconnected standard switches</li>
-              <li>Heavy rewiring required for basic automation</li>
-              <li>Generic look that doesn't match premium interiors</li>
-            </ul>
+              <img class="comparison-image" src="/src/myimage/old-switch.png"
+                srcset="/src/myimage/old-switch.png 800w, /src/myimage/old-switch.png 400w"
+                sizes="(max-width:768px) 100vw, 380px"
+                alt="Old switch installation" />
+            <div class="ps-card-body">
+              <div class="ps-divider" aria-hidden="true"></div>
+              <h3>The Old Way</h3>
+              <p class="ps-tagline">Everyday switches — uninspired and dated</p>
+              <ul class="ps-list">
+                <li>Outdated plastic switches that ruin your interiors</li>
+                <li>No smart automation — disconnected standard switches</li>
+                <li>Heavy rewiring required for basic automation</li>
+                <li>Generic look that doesn't match premium interiors</li>
+              </ul>
+            </div>
           </div>
-          <div class="ps-card solution reveal reveal-delay-2">
-            <div class="ps-icon">✓</div>
-            <h3>The Clarvio Way</h3>
-            <ul class="ps-list">
-              <li>Premium tempered optical glass panels</li>
-              <li>Zigbee & Wi-Fi enabled integration (App, Voice, Touch)</li>
-              <li>Direct Retrofit setup without cutting a single wire</li>
-              <li>Bespoke module configurations (2M to 12M capacities)</li>
-            </ul>
+          <div class="ps-card solution clarvio-card reveal reveal-delay-2">
+              <img class="comparison-image" src="/src/myimage/newswitch.png"
+                srcset="/src/myimage/newswitch.png 800w, /src/myimage/newswitch.png 400w"
+                sizes="(max-width:768px) 100vw, 380px"
+                alt="Clarvio switch installation" />
+            <div class="ps-card-body">
+              <div class="ps-divider" aria-hidden="true"></div>
+              <h3>The Clarvio Way</h3>
+              <p class="ps-tagline">Luxury Meets Intelligence</p>
+              <ul class="ps-list">
+                <li>Premium tempered optical glass panels</li>
+                <li>Zigbee & Wi-Fi enabled integration (App, Voice, Touch)</li>
+                <li>Direct Retrofit setup without cutting a single wire</li>
+                <li>Bespoke module configurations (2M to 12M capacities)</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -112,7 +132,7 @@
       <div class="container">
         <div class="ph-grid">
           <div class="ph-image-wrapper reveal">
-            <img src="/images/hero-product.png" alt="Clarvio 4-Gang Smart Touch Panel" />
+            <img src="/src/myimage/engi.png" alt="Clarvio 4-Gang Smart Touch Panel" />
             <div class="ph-image-glow"></div>
           </div>
           <div class="ph-content reveal reveal-delay-1">

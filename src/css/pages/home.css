@@ -5,8 +5,8 @@
 /* ── HERO (Light Theme Redesign) ── */
 .hero {
   position: relative;
-  height: 100vh;
-  min-height: 700px;
+  padding-top: var(--nav-height);
+  min-height: min(700px, calc(100vh - var(--nav-height)));
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -187,8 +187,11 @@
 
 .ps-card {
   padding: var(--space-2xl);
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .ps-card.problem {
@@ -210,6 +213,126 @@
   justify-content: center;
   font-size: 24px;
   margin-bottom: var(--space-lg);
+}
+
+
+.comparison-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 20px 20px 0 0;
+  transition: transform var(--duration-normal) var(--ease-out), filter var(--duration-normal) var(--ease-out);
+}
+
+/* Problem image slightly smaller and cooler */
+.ps-card.problem .comparison-image {
+  aspect-ratio: 16 / 9;
+  filter: grayscale(0.9) contrast(0.85) brightness(0.88) saturate(0.6) hue-rotate(-8deg);
+  object-position: center left;
+}
+
+/* Solution image slightly larger, warmer, and more product-focused */
+.ps-card.solution .comparison-image {
+  aspect-ratio: 16 / 9;
+  transform: scale(1.03);
+  filter: sepia(0.06) saturate(1.25) contrast(1.06) brightness(1.04);
+  box-shadow: 0 18px 48px rgba(168, 139, 74, 0.08);
+  object-position: center right;
+}
+.ps-card-body {
+  padding: 28px var(--space-lg) var(--space-lg) var(--space-lg);
+}
+
+.ps-tagline {
+  margin: 6px 0 12px 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.ps-divider {
+  width: 60px;
+  height: 2px;
+  background: #c6a15b;
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+
+/* Emphasize title hierarchy */
+.ps-card h3 {
+  font-size: 2.625rem; /* ~42px default for Old Way */
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+/* Clarvio title slightly larger */
+.ps-card.solution h3,
+.clarvio-card h3 {
+  font-size: 2.875rem; /* ~46px for Clarvio */
+}
+
+/* Clarify bullets: problem shows cross, solution shows check */
+.ps-card.solution .ps-list li::before {
+  content: '✓';
+  color: var(--accent-gold);
+}
+
+/* Hover interaction for premium feel */
+.ps-card {
+  transition: all .35s ease;
+}
+.ps-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Subtle image lift on hover */
+.ps-card:hover .comparison-image {
+  transform: scale(1.02);
+}
+
+/* Make Clarvio card slightly more prominent by default */
+.clarvio-card {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+}
+
+/* Stronger product focus: subtle inner glow on touch points */
+.ps-card.solution .comparison-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 70% 35%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.00) 20%);
+  mix-blend-mode: screen;
+}
+
+/* Ensure comparison-image has positioned pseudo element */
+.comparison-image {
+  position: relative;
+}
+
+/* Hover shadows per card type */
+.ps-card.solution:hover {
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+}
+
+.ps-card.problem:hover {
+  box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+}
+
+/* Heading sizes: reduce slightly to keep image dominant */
+.ps-card h3 {
+  font-size: 52px; /* user requested size */
+}
+.ps-card.solution h3,
+.clarvio-card h3 {
+  font-size: 52px; /* same size, Clarvio visually emphasized by shadow/position */
+}
+
+.ps-card-body {
+  padding: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-lg);
 }
 
 .ps-card.problem .ps-icon {
@@ -277,6 +400,9 @@
 .ph-image-wrapper img {
   width: 100%;
   border-radius: var(--radius-xl);
+  height: auto;
+  object-fit: cover;
+  object-position: center;
 }
 
 .ph-image-glow {
@@ -304,6 +430,30 @@
   flex-direction: column;
   gap: var(--space-md);
   margin-bottom: var(--space-xl);
+}
+
+/* Center top headers and subtitles for key sections */
+.features-header,
+.usecases-header,
+.why-header,
+.cta-inner,
+.text-center {
+  text-align: center;
+}
+
+.features-header .section-subtitle,
+.usecases-header .section-subtitle,
+.why-header .section-subtitle,
+.cta-inner .section-subtitle {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Ensure section labels are centered with their headers */
+.features-header .section-label,
+.usecases-header .section-label,
+.why-header .section-label {
+  display: inline-block;
 }
 
 .ph-benefit {
@@ -417,24 +567,30 @@
 
 /* ── FINISHES SECTION — dark accent band ── */
 #finishes {
-  background: var(--bg-secondary);
+    grid-template-columns: 48% 52%;
+    gap: 72px;
 }
 
 /* ── CTA BANNER ── */
 .cta-banner {
-  position: relative;
-  padding: var(--space-4xl) 0;
-  overflow: hidden;
   background: var(--surface-dark);
+  border-radius: 24px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  overflow: hidden;
+  padding: var(--space-5xl) 0;
 }
 
 .cta-inner {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   padding: var(--space-3xl) var(--space-xl);
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: var(--radius-xl);
+  gap: 16px;
 }
 
 .cta-inner .section-label {
@@ -442,18 +598,20 @@
 }
 
 .cta-inner h2 {
-  color: #fff;
+  font-size: clamp(1.75rem, 3.5vw, 3.5rem);
+  line-height: 1.05;
 }
 
 .cta-inner p {
   color: var(--surface-dark-muted);
+  max-width: 720px;
 }
 
 .cta-inner .section-subtitle {
-  color: var(--surface-dark-muted);
+  padding: 22px 28px;
 }
 
-.cta-buttons {
+.cta-inner .cta-buttons {
   display: flex;
   justify-content: center;
   gap: var(--space-md);
@@ -475,6 +633,52 @@
   color: var(--accent-gold-light);
 }
 
+@media (max-width: 768px) {
+  .cta-inner { padding: var(--space-2xl); }
+  .ph-grid { grid-template-columns: 1fr; gap: var(--space-3xl); }
+  .ph-content h2 { font-size: var(--text-5xl); }
+}
+
+/* Small / very narrow phones typography tweaks */
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 1.8rem !important;
+    line-height: 1.03 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .section-title {
+    font-size: 1.25rem !important;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem !important;
+  }
+
+  .ps-card h3,
+  .ps-card.solution h3,
+  .clarvio-card h3 {
+    font-size: 1.75rem !important;
+    line-height: 1.08 !important;
+  }
+
+  .feature-card .card-title,
+  .why-card .card-title {
+    font-size: 1rem !important;
+  }
+
+  .hero-copy { padding: 1rem !important; }
+  /* Force smaller card/icon sizes where larger page-specific rules may override */
+  .card-icon { width: 48px !important; height: 48px !important; font-size: 18px !important; }
+  .feature-card .card-icon { width: 56px !important; height: 56px !important; font-size: 20px !important; }
+  .why-card .card-icon { width: 56px !important; height: 56px !important; font-size: 20px !important; }
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .hero-content {
@@ -488,7 +692,14 @@
   }
 
   .hero-product-shot {
-    display: none;
+    display: block;
+    justify-self: center;
+    width: min(92%, 360px);
+    padding: var(--space-sm);
+    background: rgba(252, 250, 245, 0.75);
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 12px 30px rgba(26,26,29,0.08);
+    border-radius: var(--radius-lg);
   }
 
   .ps-grid {
@@ -513,5 +724,17 @@
 
   .hero-scroll-indicator {
     display: none;
+  }
+
+  /* give extra top space on smaller devices to avoid navbar/logo visual overlap */
+  .hero {
+    padding-top: calc(var(--nav-height) + 16px);
+  }
+
+  /* Prevent side-focused cropping on small screens */
+  .ps-card .comparison-image,
+  .ps-card.solution .comparison-image,
+  .ps-card.problem .comparison-image {
+    object-position: center !important;
   }
 }
